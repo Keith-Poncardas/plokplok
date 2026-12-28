@@ -1,0 +1,78 @@
+name: Bug Report
+description: Report a bug, crash, rendering glitch, or OS integration issue in PlokPlok
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve PlokPlok! Please fill out the details below so we can reproduce the issue quickly.
+
+  - type: input
+    id: version
+    attributes:
+      label: PlokPlok Version
+      description: Version shown in the management window or installer filename.
+      placeholder: "e.g., v0.1.0 or commit SHA"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Windows 11
+        - Windows 10
+        - Windows 7 / 8.1
+        - macOS
+        - Linux (X11)
+        - Linux (Wayland)
+    validations:
+      required: true
+
+  - type: input
+    id: os_details
+    attributes:
+      label: OS Version & Display Setup
+      description: OS version/build, monitor count, resolution, and DPI scaling if relevant.
+      placeholder: "e.g., Windows 11 23H2, dual 1080p + 4K @ 150%"
+    validations:
+      required: true
+
+  - type: input
+    id: skin_settings
+    attributes:
+      label: Active Clock Skin & Settings
+      description: Which clock skin and notable settings (seconds, date, transition mode, multi-monitor, OLED shift) were enabled?
+      placeholder: "e.g., Classic Dark, 12h, Flip transition, All Displays"
+    validations:
+      required: false
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      description: Exact steps to trigger the issue.
+      placeholder: |
+        1. Open PlokPlok
+        2. Select '...'
+        3. Trigger fullscreen preview / wait for screensaver
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_vs_actual
+    attributes:
+      label: Expected vs. Actual Behavior
+      description: What did you expect to happen, and what happened instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs, Screenshots, or Extra Context
+      description: Paste any terminal output, crash messages, or drag screenshots here.
+    validations:
+      required: false

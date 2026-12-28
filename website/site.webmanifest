@@ -1,0 +1,26 @@
+{
+  "name": "PlokPlok",
+  "short_name": "PlokPlok",
+  "description": "Minimalist open-source desktop clock screensaver for Windows, macOS, and Linux.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#09090B",
+  "theme_color": "#09090B",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icons/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

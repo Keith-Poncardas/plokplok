@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PlokPlok — Minimalist Clock Screensaver</title>
+  <meta name="description" content="PlokPlok is a free, lightweight, open-source desktop clock screensaver for Windows, macOS, and Linux with six curated styles and near-zero idle CPU use." />
+  <meta name="theme-color" content="#09090B" />
+  <link rel="canonical" href="https://keith-poncardas.github.io/plokplok" />
+
+  <!-- Official PlokPlok Brand Icons -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="icon" href="assets/icons/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <!-- Social Previews -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="PlokPlok — Minimalist Clock Screensaver" />
+  <meta property="og:description" content="Six timeless desktop clock styles for Windows, macOS, and Linux. Lightweight, free, and open source." />
+  <meta property="og:url" content="https://keith-poncardas.github.io/plokplok" />
+  <meta property="og:image" content="https://keith-poncardas.github.io/plokplok/assets/icons/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PlokPlok — Minimalist Clock Screensaver" />
+  <meta name="twitter:description" content="Six timeless desktop clock styles for Windows, macOS, and Linux. Lightweight, free, and open source." />
+  <meta name="twitter:image" content="https://keith-poncardas.github.io/plokplok/assets/icons/og-image.png" />
+
+  <!-- Zero-flash Theme Resolution -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("plokplok-theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      } catch (_e) {
+        /* Keep default dark theme when storage is unavailable */
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="#top" aria-label="PlokPlok Home">
+        <img class="brand-mark" src="assets/icons/plokplok.svg" alt="" width="28" height="28" />
+        <span>PlokPlok</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#styles">Styles</a>
+        <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#download">Download</a>
+        <a href="#install">Install</a>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          class="icon-btn icon-btn-coffee"
+          href="https://ko-fi.com/dev_keith_io"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Buy Me a Coffee on Ko-fi"
+          title="Buy Me a Coffee"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+            <path d="M6 2v3M10 2v3M14 2v3" />
+          </svg>
+        </a>
+
+        <a
+          class="icon-btn"
+          href="https://github.com/Keith-Poncardas/plokplok"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="PlokPlok on GitHub"
+          title="View on GitHub"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z" />
+          </svg>
+        </a>
+
+        <button
+          id="theme-toggle"
+          class="icon-btn"
+          type="button"
+          aria-label="Switch to Light theme"
+          aria-pressed="false"
+          title="Toggle Dark or Light theme"
+        >
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+          </svg>
+        </button>
+
+        <button
+          id="mobile-menu-btn"
+          class="icon-btn mobile-menu-btn"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+      <div class="mobile-nav-list">
+        <a href="#styles">Styles</a>
+        <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#download">Download</a>
+        <a href="#install">Install Guide</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ================================================================
+         HERO
+         ================================================================ -->
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badges">
+            <span class="pill" id="hero-version-pill">
+              <span class="pill-dot" aria-hidden="true"></span>
+              <span data-release-label>Latest Stable · v0.1.0</span>
+            </span>
+            <span class="pill">Free &amp; Open Source</span>
+          </div>
+
+          <h1 class="hero-title">A calm, timeless clock for your screen.</h1>
+          <p class="hero-subtitle">
+            PlokPlok is a lightweight desktop clock screensaver for Windows, macOS, and Linux.
+            Enjoy six curated clock styles, instant live previews, and whisper-quiet efficiency
+            that runs effortlessly even on older computers.
+          </p>
+
+          <div class="hero-cta-row">
+            <a
+              id="hero-download-btn"
+              class="btn btn-primary"
+              href="https://github.com/Keith-Poncardas/plokplok/releases/latest/download/PlokPlok-0.1.0-windows-x64-setup.exe"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12" />
+                <path d="m7 10 5 5 5-5" />
+                <path d="M5 21h14" />
+              </svg>
+              <span id="hero-download-label">Download PlokPlok</span>
+            </a>
+
+            <a class="btn btn-secondary" href="#styles">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg>
+              <span>Try Live Styles</span>
+            </a>
+          </div>
+
+          <p class="hero-os-note">
+            <span id="hero-os-caption">Available for Windows, macOS, and Linux</span>
+            <span aria-hidden="true">·</span>
+            <a href="#download">All platforms &amp; checksums</a>
+          </p>
+        </div>
+
+        <div class="hero-stage-card" aria-label="Live Classic Dark clock preview">
+          <div class="hero-stage-bar">
+            <span class="window-dots" aria-hidden="true">
+              <span class="window-dot"></span>
+              <span class="window-dot"></span>
+              <span class="window-dot"></span>
+            </span>
+            <span class="hero-stage-label" id="hero-active-skin-label">Classic Dark · Live Preview</span>
+          </div>
+
+          <div class="clock-stage clock-stage--hero" id="hero-clock-stage" data-skin="classic_dark" data-seconds="false">
+            <div class="clock-view" data-hero-flip>
+              <div class="flip-row">
+                <div class="flip-tile" data-hero-tile="hours">
+                  <span class="flip-period" data-hero-period>PM</span>
+                  <div class="flip-half flip-half-top"><span class="flip-digit" data-val-top>09</span></div>
+                  <div class="flip-half flip-half-bottom"><span class="flip-digit" data-val-bottom>09</span></div>
+                  <div class="flip-flap flip-flap-top"><span class="flip-digit" data-flap-top>09</span></div>
+                  <div class="flip-flap flip-flap-bottom"><span class="flip-digit" data-flap-bottom>09</span></div>
+                  <span class="flip-hinge" aria-hidden="true"></span>
+                </div>
+
+                <div class="flip-tile" data-hero-tile="minutes">
+                  <div class="flip-half flip-half-top"><span class="flip-digit" data-val-top>41</span></div>
+                  <div class="flip-half flip-half-bottom"><span class="flip-digit" data-val-bottom>41</span></div>
+                  <div class="flip-flap flip-flap-top"><span class="flip-digit" data-flap-top>41</span></div>
+                  <div class="flip-flap flip-flap-bottom"><span class="flip-digit" data-flap-bottom>41</span></div>
+                  <span class="flip-hinge" aria-hidden="true"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-stage-footer">
+            <span>Six built-in clock styles included</span>
+            <a href="#styles">Customize below →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         INTERACTIVE 6-SKIN SHOWCASE
+         ================================================================ -->
+    <section id="styles" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Interactive Preview</p>
+          <h2 class="section-title">Six crafted clock styles, ticking live.</h2>
+          <p class="section-lead">
+            Pick a style below, switch between 12-hour and 24-hour time, or preview full-screen
+            right in your browser before installing.
+          </p>
+        </div>
+
+        <div class="showcase-shell">
+          <div class="clock-stage-wrap" id="stage-wrap">
+            <button
+              id="fullscreen-exit-btn"
+              class="fullscreen-exit-btn"
+              type="button"
+              aria-label="Exit fullscreen preview"
+            >
+              Exit Preview (Esc)
+            </button>
+
+            <div
+              id="showcase-stage"
+              class="clock-stage"
+              data-skin="classic_dark"
+              data-seconds="true"
+              aria-live="off"
+              aria-label="Live interactive PlokPlok clock preview"
+            >
+              <!-- Split-Flap View (Classic Dark, Light Edition, Warm Paper) -->
+              <div class="clock-view" id="view-flip">
+                <div class="flip-row">
+                  <div class="flip-tile" data-tile="hours">
+                    <span class="flip-period" id="flip-period">PM</span>
+                    <div class="flip-half flip-half-top"><span class="flip-digit" data-val-top>09</span></div>
+                    <div class="flip-half flip-half-bottom"><span class="flip-digit" data-val-bottom>09</span></div>
+                    <div class="flip-flap flip-flap-top"><span class="flip-digit" data-flap-top>09</span></div>
+                    <div class="flip-flap flip-flap-bottom"><span class="flip-digit" data-flap-bottom>09</span></div>
+                    <span class="flip-hinge" aria-hidden="true"></span>
+                  </div>
+
+                  <div class="flip-tile" data-tile="minutes">
+                    <div class="flip-half flip-half-top"><span class="flip-digit" data-val-top>41</span></div>
+                    <div class="flip-half flip-half-bottom"><span class="flip-digit" data-val-bottom>41</span></div>
+                    <div class="flip-flap flip-flap-top"><span class="flip-digit" data-flap-top>41</span></div>
+                    <div class="flip-flap flip-flap-bottom"><span class="flip-digit" data-flap-bottom>41</span></div>
+                    <span class="flip-hinge" aria-hidden="true"></span>
+                  </div>
+
+                  <div class="flip-tile" data-tile="seconds">
+                    <div class="flip-half flip-half-top"><span class="flip-digit" data-val-top>00</span></div>
+                    <div class="flip-half flip-half-bottom"><span class="flip-digit" data-val-bottom>00</span></div>
+                    <div class="flip-flap flip-flap-top"><span class="flip-digit" data-flap-top>00</span></div>
+                    <div class="flip-flap flip-flap-bottom"><span class="flip-digit" data-flap-bottom>00</span></div>
+                    <span class="flip-hinge" aria-hidden="true"></span>
+                  </div>
+                </div>
+                <div class="clock-date-caption" data-clock-date hidden>MON, DEC 28</div>
+              </div>
+
+              <!-- Midnight OLED Minimal View -->
+              <div class="clock-view" id="view-oled" hidden>
+                <div class="oled-readout">
+                  <span class="oled-digits" id="oled-digits">09:41:00</span>
+                  <span class="oled-period" id="oled-period">PM</span>
+                </div>
+                <div class="clock-date-caption" data-clock-date hidden>MON, DEC 28</div>
+              </div>
+
+              <!-- Retro Amber Digital View (Vector 7-Segment SVG) -->
+              <div class="clock-view" id="view-retro" hidden>
+                <div class="retro-bezel">
+                  <span class="retro-period" id="retro-period">PM</span>
+                  <svg id="retro-svg" class="retro-svg" viewBox="0 0 468 112" role="img" aria-label="Retro Amber Digital clock readout"></svg>
+                </div>
+                <div class="clock-date-caption" data-clock-date hidden>MON, DEC 28</div>
+              </div>
+
+              <!-- Swiss Analog View (Vector Railway Dial SVG) -->
+              <div class="clock-view" id="view-swiss" hidden>
+                <svg id="swiss-svg" class="swiss-svg" viewBox="0 0 240 240" role="img" aria-label="Swiss Analog clock face">
+                  <circle cx="120" cy="120" r="112" fill="#161619" stroke="#2C2C32" stroke-width="3" />
+                  <g id="swiss-ticks"></g>
+                  <g id="swiss-date-box" hidden>
+                    <rect x="150" y="109" width="28" height="22" rx="4" fill="#0E0E10" stroke="#2C2C32" stroke-width="1.2" />
+                    <text id="swiss-date-day" x="164" y="124" text-anchor="middle" fill="#A1A1AA" font-size="11" font-weight="600" font-family="sans-serif">28</text>
+                  </g>
+                  <g id="swiss-hand-hour" transform="rotate(0 120 120)">
+                    <rect x="116.5" y="60" width="7" height="74" rx="3.5" fill="#F4F4F5" />
+                  </g>
+                  <g id="swiss-hand-minute" transform="rotate(0 120 120)">
+                    <rect x="117.5" y="34" width="5" height="102" rx="2.5" fill="#F4F4F5" />
+                  </g>
+                  <g id="swiss-hand-second" transform="rotate(0 120 120)">
+                    <line x1="120" y1="146" x2="120" y2="38" stroke="#E11D48" stroke-width="2.4" stroke-linecap="round" />
+                    <circle cx="120" cy="48" r="6" fill="#E11D48" />
+                    <circle cx="120" cy="120" r="4.5" fill="#E11D48" />
+                  </g>
+                  <circle cx="120" cy="120" r="2.2" fill="#161619" />
+                </svg>
+                <div class="clock-date-caption" data-clock-date hidden>MON, DEC 28</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="showcase-toolbar">
+            <div class="toolbar-group">
+              <div class="segmented" role="group" aria-label="Time format">
+                <button id="fmt-12h" class="segmented-btn" type="button" aria-pressed="true">12-Hour</button>
+                <button id="fmt-24h" class="segmented-btn" type="button" aria-pressed="false">24-Hour</button>
+              </div>
+
+              <button id="toggle-seconds" class="toggle-chip" type="button" aria-pressed="true">
+                <span>Seconds</span>
+                <span class="toggle-indicator" aria-hidden="true"></span>
+              </button>
+
+              <button id="toggle-date" class="toggle-chip" type="button" aria-pressed="false">
+                <span>Show Date</span>
+                <span class="toggle-indicator" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <button id="fullscreen-btn" class="btn btn-secondary" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3" />
+              </svg>
+              <span>Fullscreen Preview</span>
+            </button>
+          </div>
+
+          <div class="skin-grid" id="skin-picker" role="radiogroup" aria-label="Choose a clock style">
+            <button class="skin-card" type="button" role="radio" aria-checked="true" data-skin-option="classic_dark" tabindex="0">
+              <div class="skin-swatch swatch--classic-dark" aria-hidden="true">
+                <span class="swatch-tile">09</span>
+                <span class="swatch-tile">41</span>
+              </div>
+              <div class="skin-card-meta">
+                <span class="skin-card-name">Classic Dark</span>
+                <span class="skin-card-tag">Split-Flap</span>
+              </div>
+            </button>
+
+            <button class="skin-card" type="button" role="radio" aria-checked="false" data-skin-option="light_edition" tabindex="-1">
+              <div class="skin-swatch swatch--light-edition" aria-hidden="true">
+                <span class="swatch-tile">09</span>
+                <span class="swatch-tile">41</span>
+              </div>
+              <div class="skin-card-meta">
+                <span class="skin-card-name">Light Edition</span>
+                <span class="skin-card-tag">Split-Flap</span>
+              </div>
+            </button>
+
+            <button class="skin-card" type="button" role="radio" aria-checked="false" data-skin-option="midnight_oled" tabindex="-1">
+              <div class="skin-swatch swatch--midnight-oled" aria-hidden="true">09:41</div>
+              <div class="skin-card-meta">
+                <span class="skin-card-name">Midnight OLED Minimal</span>
+                <span class="skin-card-tag">Pure Black</span>
+              </div>
+            </button>
+
+            <button class="skin-card" type="button" role="radio" aria-checked="false" data-skin-option="warm_paper" tabindex="-1">
+              <div class="skin-swatch swatch--warm-paper" aria-hidden="true">
+                <span class="swatch-tile">09</span>
+                <span class="swatch-tile">41</span>
+              </div>
+              <div class="skin-card-meta">
+                <span class="skin-card-name">Warm Paper</span>
+                <span class="skin-card-tag">Editorial</span>
+              </div>
+            </button>
+
+            <button class="skin-card" type="button" role="radio" aria-checked="false" data-skin-option="retro_amber" tabindex="-1">
+              <div class="skin-swatch swatch--retro-amber" aria-hidden="true">09:41</div>
+              <div class="skin-card-meta">
+                <span class="skin-card-name">Retro Amber Digital</span>
+                <span class="skin-card-tag">7-Segment</span>
+              </div>
+            </button>
+
+            <button class="skin-card" type="button" role="radio" aria-checked="false" data-skin-option="swiss_analog" tabindex="-1">
+              <div class="skin-swatch swatch--swiss-analog" aria-hidden="true">
+                <svg width="42" height="42" viewBox="0 0 42 42" fill="none">
+                  <circle cx="21" cy="21" r="18" fill="#161619" stroke="#2C2C32" stroke-width="1.5" />
+                  <line x1="21" y1="21" x2="14" y2="16" stroke="#F4F4F5" stroke-width="2.2" stroke-linecap="round" />
+                  <line x1="21" y1="21" x2="29" y2="12" stroke="#F4F4F5" stroke-width="1.8" stroke-linecap="round" />
+                  <line x1="21" y1="24" x2="21" y2="8" stroke="#E11D48" stroke-width="1.2" stroke-linecap="round" />
+                  <circle cx="21" cy="10" r="2" fill="#E11D48" />
+                </svg>
+              </div>
+              <div class="skin-card-meta">
+                <span class="skin-card-name">Swiss Analog</span>
+                <span class="skin-card-tag">Railway Dial</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         FEATURES
+         ================================================================ -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Why PlokPlok</p>
+          <h2 class="section-title">Designed to stay out of your way.</h2>
+          <p class="section-lead">
+            Every detail is tuned for calm readability, long laptop battery life, and effortless setup.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+              </svg>
+            </div>
+            <h3>Six Curated Clock Styles</h3>
+            <p>Switch between classic split-flap tiles, daylight paper, true-black OLED, vintage amber digits, or a crisp Swiss railway dial.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z" />
+              </svg>
+            </div>
+            <h3>Whisper-Light Efficiency</h3>
+            <p>Rests completely between ticks with near-zero processor and memory usage — no sluggish browser engine running in the background.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="13" height="10" rx="2" />
+                <rect x="17" y="4" width="5" height="12" rx="1.5" />
+                <path d="M6 18h5" />
+              </svg>
+            </div>
+            <h3>Multi-Monitor &amp; Portrait Ready</h3>
+            <p>Display clocks across all screens or keep secondary displays cleanly dimmed. Rotated vertical monitors switch to stacked tiles automatically.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+              </svg>
+            </div>
+            <h3>OLED &amp; Night-Room Care</h3>
+            <p>Dim clock brightness gently down to 20% while keeping backgrounds pure black, plus optional periodic pixel shift for OLED monitors.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </div>
+            <h3>Preview Before You Apply</h3>
+            <p>Test any style right inside the compact settings window or launch a real full-screen preview with one click before saving changes.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </div>
+            <h3>100% Free &amp; Private</h3>
+            <p>No accounts, no ads, no background tracking, and no subscriptions. Your preferences stay strictly on your own computer.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCREENSHOTS
+         ================================================================ -->
+    <section id="screenshots" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Desktop App</p>
+          <h2 class="section-title">Compact, uncluttered settings.</h2>
+          <p class="section-lead">
+            One small window puts live clock previews, style selection, brightness, and screen options
+            right at your fingertips.
+          </p>
+        </div>
+
+        <div class="screenshots-grid">
+          <figure class="screenshot-card">
+            <img
+              src="assets/media/gui-main.png"
+              alt="PlokPlok desktop settings window in Dark theme showing the Classic Dark live preview, six style swatches, and appearance controls"
+              width="1400"
+              height="940"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>Dark Settings Window</strong>
+              <span>Live embedded preview paired with all controls on one compact screen.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="screenshot-card">
+            <img
+              src="assets/media/gui-skin-selector.png"
+              alt="PlokPlok desktop settings window in Light theme highlighting the Warm Paper style selection and Save and Apply footer"
+              width="1400"
+              height="940"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>Light Mode &amp; Instant Style Switching</strong>
+              <span>Switch window themes anytime and see changes live before saving.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="screenshot-card screenshot-card--wide">
+            <img
+              src="assets/media/fullscreen-preview.png"
+              alt="PlokPlok fullscreen screensaver showing widescreen split-flap flip motion beside a rotated portrait monitor with stacked tiles"
+              width="1440"
+              height="860"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>Fullscreen &amp; Multi-Monitor Adaptation</strong>
+              <span>Smooth split-flap motion on landscape displays and automatic stacked tiles on vertical monitors.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         DOWNLOAD MATRIX
+         ================================================================ -->
+    <section id="download" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Download</p>
+          <h2 class="section-title">Get PlokPlok for your computer.</h2>
+          <p class="section-lead">
+            Official installers come directly from GitHub Releases and stay automatically up to date.
+          </p>
+        </div>
+
+        <div class="release-status-row">
+          <div class="release-status-meta">
+            <span class="pill">
+              <span class="pill-dot" aria-hidden="true"></span>
+              <span data-release-label>Latest Stable · v0.1.0</span>
+            </span>
+            <span id="release-sync-note">Synced with GitHub Releases</span>
+          </div>
+
+          <div class="release-status-links">
+            <a
+              id="release-notes-link"
+              href="https://github.com/Keith-Poncardas/plokplok/releases"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Release Notes</a>
+            <a
+              href="https://github.com/Keith-Poncardas/plokplok/releases"
+              target="_blank"
+              rel="noopener noreferrer"
+            >All Releases</a>
+          </div>
+        </div>
+
+        <div class="download-grid">
+          <!-- Windows -->
+          <article class="download-card" data-os-card="windows">
+            <div class="download-card-head">
+              <h3 class="download-os-title">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M3 5.5 10.8 4.4v7.1H3V5.5Zm8.9-1.3L21 3v8.5h-9.1V4.2ZM3 12.6h7.8v7.1L3 18.6v-6Zm8.9 0H21V21l-9.1-1.3v-7.1Z" />
+                </svg>
+                <span>Windows</span>
+              </h3>
+              <span class="recommended-tag">Recommended</span>
+            </div>
+            <p class="download-desc">
+              For Windows 10 &amp; 11 (and older 64-bit Windows PCs). Quick per-user installer — no administrator password required.
+            </p>
+            <div class="download-actions">
+              <a
+                class="btn btn-primary btn-full"
+                data-artifact="windowsExe"
+                href="https://github.com/Keith-Poncardas/plokplok/releases/latest/download/PlokPlok-0.1.0-windows-x64-setup.exe"
+              >
+                Download Installer (.exe)
+              </a>
+            </div>
+            <p class="download-filename" data-artifact-name="windowsExe">PlokPlok-0.1.0-windows-x64-setup.exe</p>
+          </article>
+
+          <!-- macOS -->
+          <article class="download-card" data-os-card="macos">
+            <div class="download-card-head">
+              <h3 class="download-os-title">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M16.37 12.66c-.02-2.1 1.72-3.11 1.8-3.16-.98-1.44-2.51-1.63-3.05-1.65-1.29-.13-2.53.76-3.19.76-.66 0-1.67-.74-2.75-.72-1.41.02-2.71.82-3.44 2.09-1.47 2.55-.38 6.32 1.05 8.39.7 1.01 1.53 2.15 2.63 2.11 1.06-.04 1.46-.68 2.74-.68 1.28 0 1.64.68 2.75.66 1.14-.02 1.86-1.03 2.55-2.05.81-1.18 1.14-2.32 1.16-2.38-.03-.01-2.23-.86-2.25-3.37ZM14.27 6.48c.58-.71.97-1.69.86-2.67-.84.03-1.86.56-2.46 1.26-.53.61-1 1.61-.87 2.57.93.07 1.89-.47 2.47-1.16Z" />
+                </svg>
+                <span>macOS</span>
+              </h3>
+              <span class="recommended-tag">Recommended</span>
+            </div>
+            <p class="download-desc">
+              For macOS 11 Big Sur or later. Universal build for both Apple Silicon (M-series) and Intel Macs.
+            </p>
+            <div class="download-actions">
+              <a
+                class="btn btn-primary btn-full"
+                data-artifact="macosDmg"
+                href="https://github.com/Keith-Poncardas/plokplok/releases/latest/download/PlokPlok-0.1.0-macos-universal.dmg"
+              >
+                Download Disk Image (.dmg)
+              </a>
+              <a
+                class="btn btn-secondary btn-full"
+                data-artifact="macosPkg"
+                href="https://github.com/Keith-Poncardas/plokplok/releases/latest/download/PlokPlok-0.1.0-macos-universal.pkg"
+              >
+                Guided Installer (.pkg)
+              </a>
+            </div>
+            <p class="download-filename" data-artifact-name="macosDmg">PlokPlok-0.1.0-macos-universal.dmg</p>
+          </article>
+
+          <!-- Linux -->
+          <article class="download-card" data-os-card="linux">
+            <div class="download-card-head">
+              <h3 class="download-os-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="14" rx="2" />
+                  <path d="m7 9 3 2.5L7 14" />
+                  <path d="M12 14h5" />
+                  <path d="M8 21h8" />
+                </svg>
+                <span>Linux</span>
+              </h3>
+              <span class="recommended-tag">Recommended</span>
+            </div>
+            <p class="download-desc">
+              For Ubuntu 20.04+ and modern 64-bit Linux desktops. Works across X11 and Wayland sessions.
+            </p>
+            <div class="download-actions">
+              <a
+                class="btn btn-primary btn-full"
+                data-artifact="linuxAppImage"
+                href="https://github.com/Keith-Poncardas/plokplok/releases/latest/download/PlokPlok-0.1.0-linux-x86_64.AppImage"
+              >
+                Download AppImage
+              </a>
+              <a
+                class="btn btn-secondary btn-full"
+                data-artifact="linuxDeb"
+                href="https://github.com/Keith-Poncardas/plokplok/releases/latest/download/plokplok_0.1.0_amd64.deb"
+              >
+                Debian / Ubuntu (.deb)
+              </a>
+            </div>
+            <p class="download-filename" data-artifact-name="linuxAppImage">PlokPlok-0.1.0-linux-x86_64.AppImage</p>
+          </article>
+        </div>
+
+        <div class="checksum-bar">
+          <div class="checksum-info">
+            <strong>Verify your download (SHA-256 Checksums)</strong>
+            <code id="checksum-command" class="checksum-cmd">sha256sum -c SHA256SUMS.txt --ignore-missing</code>
+          </div>
+          <div class="checksum-actions">
+            <a
+              class="btn btn-secondary"
+              data-artifact="checksums"
+              href="https://github.com/Keith-Poncardas/plokplok/releases/latest/download/SHA256SUMS.txt"
+            >
+              Download SHA256SUMS.txt
+            </a>
+            <button id="copy-checksum-btn" class="btn btn-ghost" type="button">
+              Copy Command
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         INSTALL GUIDE & UNSIGNED NOTICE
+         ================================================================ -->
+    <section id="install" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Quick Setup</p>
+          <h2 class="section-title">Up and running in under a minute.</h2>
+          <p class="section-lead">
+            Follow three quick steps for your operating system. No complicated setup needed.
+          </p>
+        </div>
+
+        <div class="install-panel">
+          <div class="segmented install-tabs" role="tablist" aria-label="Operating system installation guide">
+            <button id="tab-windows" class="segmented-btn" type="button" role="tab" aria-selected="true" aria-controls="panel-windows" data-os-tab="windows">Windows</button>
+            <button id="tab-macos" class="segmented-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-macos" data-os-tab="macos" tabindex="-1">macOS</button>
+            <button id="tab-linux" class="segmented-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-linux" data-os-tab="linux" tabindex="-1">Linux</button>
+          </div>
+
+          <div id="panel-windows" class="install-tabpanel" role="tabpanel" aria-labelledby="tab-windows">
+            <ol class="install-steps">
+              <li class="install-step">
+                <span class="step-number">1</span>
+                <h3>Run the installer</h3>
+                <p>Double-click the downloaded PlokPlok setup file. It installs cleanly for your account without needing administrator approval.</p>
+              </li>
+              <li class="install-step">
+                <span class="step-number">2</span>
+                <h3>Pick &amp; preview your clock</h3>
+                <p>Open PlokPlok from the Start Menu or Desktop shortcut, choose one of the six styles, and try Fullscreen Preview.</p>
+              </li>
+              <li class="install-step">
+                <span class="step-number">3</span>
+                <h3>Click Save &amp; Apply</h3>
+                <p>Click <strong>Save &amp; Apply</strong> to activate PlokPlok as your Windows Screen Saver, then adjust your wait time in Windows Screen Saver Settings if desired.</p>
+              </li>
+            </ol>
+          </div>
+
+          <div id="panel-macos" class="install-tabpanel" role="tabpanel" aria-labelledby="tab-macos" hidden>
+            <ol class="install-steps">
+              <li class="install-step">
+                <span class="step-number">1</span>
+                <h3>Install PlokPlok</h3>
+                <p>Open the <strong>.dmg</strong> and drag PlokPlok to Applications (and double-click the included Screen Saver), or run the guided <strong>.pkg</strong> installer.</p>
+              </li>
+              <li class="install-step">
+                <span class="step-number">2</span>
+                <h3>Customize your style</h3>
+                <p>Launch PlokPlok to pick your clock style, time format, brightness, and screen options with live preview.</p>
+              </li>
+              <li class="install-step">
+                <span class="step-number">3</span>
+                <h3>Select in System Settings</h3>
+                <p>Click <strong>Save &amp; Apply</strong>, then select <strong>PlokPlok</strong> inside <strong>System Settings → Screen Saver</strong> and set your preferred idle timer.</p>
+              </li>
+            </ol>
+          </div>
+
+          <div id="panel-linux" class="install-tabpanel" role="tabpanel" aria-labelledby="tab-linux" hidden>
+            <ol class="install-steps">
+              <li class="install-step">
+                <span class="step-number">1</span>
+                <h3>Install or make executable</h3>
+                <p>Install the <strong>.deb</strong> package via your software installer, or mark the <strong>AppImage</strong> as executable in its file properties and double-click it.</p>
+              </li>
+              <li class="install-step">
+                <span class="step-number">2</span>
+                <h3>Choose your clock style</h3>
+                <p>Open PlokPlok from your app launcher to browse all six styles, adjust brightness or screen care, and test Fullscreen Preview.</p>
+              </li>
+              <li class="install-step">
+                <span class="step-number">3</span>
+                <h3>Save &amp; connect idle activation</h3>
+                <p>Click <strong>Save &amp; Apply</strong> to save your preferences and wire PlokPlok into your desktop session's screen idle settings.</p>
+              </li>
+            </ol>
+          </div>
+
+          <aside class="alert-warning" role="note" aria-labelledby="unsigned-notice-title">
+            <svg class="alert-warning-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+              <path d="M12 9v4" />
+              <path d="M12 17h.01" />
+            </svg>
+            <div class="alert-warning-body">
+              <h3 id="unsigned-notice-title" class="alert-warning-title">First-run security prompt notice (Unsigned Open-Source Build)</h3>
+              <p>
+                Because PlokPlok is an independent, free open-source project without a paid commercial signing certificate yet, your computer may show a security prompt the first time you open it. Always verify your download against <strong>SHA256SUMS.txt</strong> first:
+              </p>
+              <ul class="alert-warning-list">
+                <li><strong>Windows SmartScreen:</strong> Click <strong>More info</strong> → <strong>Run anyway</strong>.</li>
+                <li><strong>macOS Gatekeeper:</strong> Right-click <strong>PlokPlok</strong> → <strong>Open</strong>, or allow it under <strong>System Settings → Privacy &amp; Security</strong>.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         OPEN SOURCE & SUPPORT
+         ================================================================ -->
+    <section id="support" class="section">
+      <div class="container">
+        <div class="support-card">
+          <div class="support-copy">
+            <h2>Built in the open — free forever.</h2>
+            <p>
+              PlokPlok is open source under MIT / Apache-2.0 with zero ads and zero tracking.
+              If it looks great on your desk and you'd like to support ongoing craft or buy Keith a coffee, thank you!
+            </p>
+          </div>
+          <div class="support-actions">
+            <a
+              class="btn btn-amber"
+              href="https://ko-fi.com/dev_keith_io"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+                <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+                <path d="M6 2v3M10 2v3M14 2v3" />
+              </svg>
+              <span>Buy Me a Coffee</span>
+            </a>
+
+            <a
+              class="btn btn-secondary"
+              href="https://github.com/Keith-Poncardas/plokplok"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>View Source on GitHub</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand-link" href="#top">
+          <img class="brand-mark" src="assets/icons/plokplok.svg" alt="" width="24" height="24" />
+          <span>PlokPlok</span>
+        </a>
+        <p class="footer-note">Open-source desktop clock screensaver · Dual-licensed under MIT &amp; Apache-2.0.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Project links">
+        <a href="https://github.com/Keith-Poncardas/plokplok" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/Keith-Poncardas/plokplok#readme" target="_blank" rel="noopener noreferrer">Documentation</a>
+        <a href="https://github.com/Keith-Poncardas/plokplok/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing</a>
+        <a href="https://github.com/Keith-Poncardas/plokplok/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://github.com/Keith-Poncardas/plokplok/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        <a href="https://github.com/Keith-Poncardas/plokplok/blob/main/LICENSE-MIT" target="_blank" rel="noopener noreferrer">MIT</a>
+        <a href="https://github.com/Keith-Poncardas/plokplok/blob/main/LICENSE-APACHE" target="_blank" rel="noopener noreferrer">Apache-2.0</a>
+        <a href="https://ko-fi.com/dev_keith_io" target="_blank" rel="noopener noreferrer">Ko-fi</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

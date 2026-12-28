@@ -1,0 +1,495 @@
+metadata:
+  artifact: roadmap
+  status: approved
+  version: 2
+  updated_at: '2026-12-27T14:47:20Z'
+  upstream_hashes:
+    project_context: 705b3c337820bd253650c309d12f93022b0499e3d272978c94fe56841cea9f7c
+    design: 34f4b2cfdb63e3fa9758247347aa5909a238792d65da98c13c007830defadd1b
+phases:
+- id: PHASE-1
+  title: Workspace Foundation, Brand Assets & Configuration Core
+  milestone: Pure-Rust Cargo workspace, dual licensing, official PlokPlok logo/icons,
+    and TOML configuration core are verified
+  status: IMPLEMENTED
+  specs:
+  - id: P1-S1
+    slug: workspace-repo-governance
+    title: Cargo Workspace, Dual Licensing & Repository Governance
+    objective: Establish the modular pure-Rust Cargo workspace, strict formatting/linting
+      baselines, dual MIT/Apache-2.0 licenses, and contributor governance templates.
+    scope: Root workspace layout, crate stubs, rustfmt/clippy config, licenses, and
+      contributor/PR templates
+    deliverables:
+    - Workspace Cargo.toml with plokplok-core, plokplok-render, plokplok-screensaver,
+      plokplok-gui, and plokplok-macos-saver crates
+    - LICENSE-MIT, LICENSE-APACHE, CONTRIBUTING.md, .gitignore, rustfmt.toml, and
+      GitHub PR/Issue templates
+    - Configured test, lint, typecheck, and build commands in .agentic/config.yaml
+    requirements:
+    - Project Context Section 4.5
+    - Project Context Section 5
+    depends_on: []
+    acceptance_criteria:
+    - Cargo workspace compiles cleanly via cargo check --workspace
+    - cargo fmt --all -- --check and cargo clippy --workspace --all-targets -- -D
+      warnings pass with zero warnings
+    - Both LICENSE-MIT and LICENSE-APACHE exist and match workspace Cargo.toml license
+      metadata
+    status: IMPLEMENTED
+    started_at: '2026-12-27T14:51:36Z'
+    completed_at: '2026-12-27T15:08:11Z'
+  - id: P1-S2
+    slug: brand-logo-icon-pipeline
+    title: Official PlokPlok Logo & Multi-OS Icon Asset Pipeline
+    objective: Design and generate the official Horological Minimalism split-flap
+      PlokPlok logo and complete multi-resolution icon sets for Windows, macOS, Linux,
+      installers, and website.
+    scope: Master vector logo, optically scaled raster exports, Windows .ico + NSIS
+      wizard bitmaps, macOS .icns + .saver thumbnails, Linux hicolor icons, and web
+      favicons
+    deliverables:
+    - Master vector assets/brand/plokplok.svg and optically scaled PNG icon matrix
+      (16px to 1024px)
+    - Windows multi-size assets/icons/windows/plokplok.ico plus NSIS installer header
+      (150x57) and sidebar (164x314) BMP graphics
+    - macOS assets/icons/macos/PlokPlok.icns and .saver thumbnail assets
+    - Linux hicolor icon set and website favicon/social preview brand assets
+    - Deterministic asset verification script/test ensuring every platform icon and
+      dimension is valid
+    requirements:
+    - Project Context Section 4.4
+    - Design System Section 2
+    depends_on:
+    - P1-S1
+    acceptance_criteria:
+    - All required Windows (.ico + NSIS BMPs), macOS (.icns + thumbnails), Linux (hicolor
+      PNGs + SVG), and web icon files exist with verified dimensions
+    - Icon legibility follows Design System Section 2 optical scaling rules down to
+      16x16px
+    - Automated verification test confirms all expected brand assets load cleanly
+      without corruption
+    status: IMPLEMENTED
+    started_at: '2026-12-27T15:08:26Z'
+    completed_at: '2026-12-27T15:25:53Z'
+  - id: P1-S3
+    slug: core-config-clock-state
+    title: Core Configuration (config.toml), Clock State & ClockSkin Contract
+    objective: Implement database-free TOML configuration persistence, clock time/formatting
+      logic, OLED burn-in pixel-shift math, and the shared ClockSkin contract in plokplok-core.
+    scope: AppConfig schema, atomic OS-standard TOML persistence, time/date formatting,
+      pixel-shift offset calculation, and ClockSkin metadata trait
+    deliverables:
+    - AppConfig struct covering skin_id, time_format (12h/24h), show_seconds, show_date,
+      scale (50-125%), brightness (20-100%), transition_mode (Flip/Fade/Instant),
+      monitor_mode (AllDisplays/PrimaryOnly), and oled_pixel_shift
+    - Atomic config.toml load/save/reset helpers using standard OS config paths with
+      graceful fallback on missing or malformed files
+    - Deterministic clock snapshot formatter, transition state calculator, and bounded
+      OLED pixel-shift offset generator
+    - Shared ClockSkin metadata & palette definitions mapped to docs/design/tokens.json
+    requirements:
+    - Project Context Section 4.1
+    - Project Context Section 5
+    - Design System Section 3.2
+    - Design System Section 5.2
+    depends_on:
+    - P1-S1
+    acceptance_criteria:
+    - Round-trip TOML serialization/deserialization and atomic file writes pass unit
+      tests across default and edge-case values
+    - Invalid or out-of-range config values clamp safely to documented bounds without
+      panicking
+    - 12h/24h formatting, AM/PM transitions, and OLED pixel-shift bounds are covered
+      by deterministic unit tests
+    status: IMPLEMENTED
+    started_at: '2026-12-27T15:27:11Z'
+    completed_at: '2026-12-27T15:43:26Z'
+- id: PHASE-2
+  title: CPU-First 2D Clock Rendering Engine & Six Curated Skins
+  milestone: All 6 built-in clock skins render crisply in pure Rust via tiny-skia
+    across landscape and portrait displays with 2.5D split-flap animation
+  status: IMPLEMENTED
+  specs:
+  - id: P2-S1
+    slug: tiny-skia-renderer-and-flip-skins
+    title: tiny-skia Core Renderer, Bundled Fonts & Split-Flap Skins
+    objective: Build the CPU-first tiny-skia clock renderer with bundled open-licensed
+      fonts, responsive landscape/portrait layouts, brightness dimming, 2.5D split-flap
+      animation, and Classic Dark, Light Edition, and Warm Paper skins.
+    scope: plokplok-render framebuffer pipeline, bundled tabular font subsets, 2.5D
+      flip/fade/instant animation engine, and the 3 split-flap skins
+    deliverables:
+    - CPU-first tiny-skia Pixmap rendering pipeline producing RGBA/BGRA buffers with
+      zero GPU requirement
+    - Bundled SIL OFL condensed/geometric font subsets with tabular numeral metrics
+    - Responsive landscape (side-by-side) and portrait (stacked) layout math with
+      safe margins, optional seconds/date, brightness luminance dimming, and OLED
+      pixel shift
+    - 280ms 2.5D split-flap folding animation, 180ms crossfade, and 0ms instant modes
+    - Built-in Classic Dark (anchored on fliqlo-reference.jpg), Light Edition, and
+      Warm Paper skins
+    requirements:
+    - Project Context Section 4.1
+    - Project Context Section 4.2
+    - Project Context Section 5
+    - Design System Section 3.2
+    - Design System Section 4.1
+    - Design System Section 5.2
+    - Design System Section 8
+    depends_on:
+    - P1-S3
+    acceptance_criteria:
+    - Classic Dark, Light Edition, and Warm Paper render cleanly at landscape (1920x1080),
+      portrait (1080x1920), and preview (400x225) resolutions without clipping
+    - 2.5D split-flap interpolation produces distinct mid-flip frames across 0..280ms
+      and settles cleanly to idle static frames
+    - Brightness dimming scales luminance uniformly toward
+    status: IMPLEMENTED
+    started_at: '2026-12-27T15:50:23Z'
+    completed_at: '2026-12-27T16:07:28Z'
+  - id: P2-S2
+    slug: additional-clock-skins
+    title: Additional Clock Skins (Midnight OLED, Retro Amber Digital & Swiss Analog)
+    objective: Implement the remaining three curated built-in ClockSkin variants and
+      unified skin registry/swatch rendering in plokplok-render.
+    scope: Midnight OLED Minimal, Retro Amber Digital (vector 7-segment), Swiss Analog
+      dial/hands, and skin registry swatch renderer
+    deliverables:
+    - Midnight OLED Minimal skin with pure
+    - Retro Amber Digital skin with custom vector-drawn 7-segment chamfered digits,
+      subtle amber halo, and dim ghost segments
+    - Swiss Analog skin with crisp matte dial, baton markers, hour/minute hands,
+    - Unified SkinRegistry enumerating all 6 skins in canonical order plus compact
+      thumbnail swatch rendering helper for GUI cards
+    requirements:
+    - Project Context Section 4.1
+    - Design System Section 3.2
+    - Design System Section 4.1
+    depends_on:
+    - P2-S1
+    acceptance_criteria:
+    - SkinRegistry exposes all 6 documented skins with stable IDs matching docs/design/tokens.json
+    - All 3 new skins render cleanly in landscape, portrait, with/without seconds
+      and date, and at thumbnail swatch sizes
+    - Midnight OLED Minimal leaves background pixels strictly pure black (#000000)
+      in automated pixel tests
+    status: IMPLEMENTED
+    started_at: '2026-12-28T03:28:35Z'
+    completed_at: '2026-12-28T04:04:32Z'
+- id: PHASE-3
+  title: Cross-Platform Screensaver Runtime & Native OS Integration
+  milestone: Ultra-lightweight screensaver runtime achieves near-zero idle CPU and
+    integrates natively across Windows, macOS, and Linux
+  status: IMPLEMENTED
+  specs:
+  - id: P3-S1
+    slug: screensaver-runtime-engine
+    title: Cross-Platform winit + softbuffer Screensaver Engine & Smart Sleep Loop
+    objective: Build the lightweight native screensaver windowing runtime supporting
+      multi-monitor displays, idle-first CPU sleep scheduling, jitter-tolerant dismissal,
+      and fullscreen preview mode.
+    scope: winit + softbuffer fullscreen host, smart tick/animation scheduler, multi-monitor
+      management, input dismissal, and preview mode
+    deliverables:
+    - Multi-monitor borderless fullscreen window manager supporting AllDisplays and
+      PrimaryOnly (blanking secondary monitors cleanly)
+    - Smart event-loop scheduler sleeping between minute/second ticks (0% active render
+      work while static) and waking at 60fps strictly during 280ms flip / 180ms fade
+      transitions
+    - Dismissal controller handling keypress, mouse click, and ~10px mouse-movement
+      jitter threshold with cursor hiding
+    - Reusable fullscreen preview launch mode returning cleanly to caller without
+      modifying OS screensaver registration
+    requirements:
+    - Project Context Section 4.2
+    - Project Context Section 5
+    - Project Context Section 7
+    - Design System Section 8
+    depends_on:
+    - P2-S2
+    acceptance_criteria:
+    - Smart scheduler unit tests verify exact next-wake durations for static idle,
+      second ticks, and active 280ms animation windows
+    - Mouse-jitter filter ignores movements below threshold and triggers clean dismissal
+      once movement exceeds ~10px or on click/keypress
+    - Fullscreen preview mode launches and exits cleanly without panics or leaked
+      windows
+    status: IMPLEMENTED
+    started_at: '2026-12-28T04:06:35Z'
+    completed_at: '2026-12-28T04:30:11Z'
+  - id: P3-S2
+    slug: windows-native-scr-integration
+    title: Native Windows .scr Screensaver Contract & OS Registration
+    objective: Implement the native Windows .scr executable CLI contract (/s, /c,
+      /p <HWND>), embedded pre-install/runtime .ico resources, and Windows Screen
+      Saver activation helpers.
+    scope: Windows CLI flag parser, child-HWND mini-preview renderer, winres icon
+      embedding, and Win32 Screen Saver query/apply APIs
+    deliverables:
+    - Standard Windows screensaver argument parser handling /s, /S, /c, /c:<HWND>,
+      /p <HWND>, and no-arg fallback
+    - Embedded /p <HWND> child-window live preview rendering inside Windows Screen
+      Saver Settings dialog
+    - Windows build.rs resource embedding attaching plokplok.ico and version metadata
+      to binaries
+    - Safe Windows Registry / SystemParametersInfo helpers to detect active status,
+      register/apply PlokPlok.scr, and open Windows Screen Saver Settings
+    requirements:
+    - Project Context Section 4.4
+    - Project Context Section 5
+    - Project Context Section 6
+    depends_on:
+    - P1-S2
+    - P3-S1
+    acceptance_criteria:
+    - Argument parser unit tests verify all Windows screensaver flag formats (/s,
+      /c, /c:1234, /p 5678, case-insensitive)
+    - Windows build compiles cleanly with embedded plokplok.ico resource and valid
+      PE icon metadata
+    - /s launches fullscreen screensaver, /p <HWND> renders inside target window handle,
+      and /c routes to configuration UI
+    status: IMPLEMENTED
+    started_at: '2026-12-28T04:31:32Z'
+    completed_at: '2026-12-28T04:42:14Z'
+  - id: P3-S3
+    slug: macos-linux-native-integration
+    title: Native macOS .saver Bundle (objc2 FFI) & Linux X11/Wayland Integration
+    objective: Implement pure-Rust macOS ScreenSaverView FFI (.saver cdylib bundle)
+      and Linux X11/Wayland fullscreen + idle-daemon integration helpers.
+    scope: plokplok-macos-saver cdylib + bundle metadata, macOS activation helper,
+      and Linux X11/Wayland idle integration utilities
+    deliverables:
+    - Pure-Rust plokplok-macos-saver crate using objc2/objc2-app-kit implementing
+      ScreenSaverView drawing from plokplok-render plus Info.plist and bundle assembly
+      script
+    - macOS helper utilities to check installation in ~/Library/Screen Savers and
+      open macOS Screen Saver settings
+    - Linux screensaver CLI entrypoint supporting X11 and Wayland fullscreen plus
+      helper utilities for xscreensaver, swayidle/hypridle config snippets, and XDG
+      desktop/autostart integration
+    requirements:
+    - Project Context Section 4.4
+    - Project Context Section 5
+    - Project Context Section 6
+    depends_on:
+    - P1-S2
+    - P3-S1
+    acceptance_criteria:
+    - Platform integration crates and OS-gated modules compile cleanly on their target
+      platforms and remain warning-free on cross-platform checks
+    - macOS .saver bundle layout validates Info.plist principal class, cdylib binary
+      placement, and thumbnail assets
+    - Linux integration helpers generate valid XDG .desktop entries and idle-daemon
+      commands covered by unit tests
+    status: IMPLEMENTED
+    started_at: '2026-12-28T04:43:56Z'
+    completed_at: '2026-12-28T04:52:53Z'
+- id: PHASE-4
+  title: Compact Native Management GUI (iced)
+  milestone: Polished, compact 700x470 pure-Rust management window delivers effortless
+    skin browsing, live embedded and fullscreen previews, and OS activation
+  status: IMPLEMENTED
+  specs:
+  - id: P4-S1
+    slug: iced-management-gui
+    title: Compact iced Management Window, Embedded Live Preview & Skin Picker
+    objective: Build the minimalist 700x470 iced management interface adhering to
+      Horological Minimalism tokens with live embedded clock preview, fullscreen preview
+      launch, 3x2 skin picker, and controls rail.
+    scope: plokplok-gui layout, custom Dark/Light iced theme, live tiny-skia preview
+      canvas, skin swatch grid, customization controls, and keyboard shortcuts
+    deliverables:
+    - Compact 700x470px (min 620x440px) iced desktop window using official PlokPlok
+      window/taskbar icon and Light/Dark theme toggle
+    - Left Stage featuring 16:9 live-ticking tiny-skia embedded preview, one-click
+      Fullscreen Preview button, and 3x2 skin swatch card grid
+    - Right Controls Rail with plain-language controls for 12h/24h, Show Seconds,
+      Show Date, Clock Size, Brightness, Transition (Flip/Fade/Instant), Monitors
+      (All/Primary), and OLED Pixel Shift
+    - Keyboard navigation and shortcuts (Ctrl/Cmd+S, P/Space for preview, Esc to exit
+      preview) with zero technical jargon in UI copy
+    requirements:
+    - Project Context Section 4.2
+    - Project Context Section 4.3
+    - Design System Section 3.1
+    - Design System Section 5.3
+    - Design System Section 6
+    - Design System Section 7
+    depends_on:
+    - P1-S2
+    - P2-S2
+    - P3-S1
+    acceptance_criteria:
+    - Management GUI launches at 700x470px displaying official PlokPlok icon and live-ticking
+      embedded preview without scrolling primary controls
+    - Changing any skin or setting immediately updates the embedded preview and passes
+      state-update unit tests
+    - Fullscreen Preview button launches the actual screensaver in test mode and returns
+      cleanly on dismissal
+    status: IMPLEMENTED
+    started_at: '2026-12-28T04:57:20Z'
+    completed_at: '2026-12-28T05:08:33Z'
+  - id: P4-S2
+    slug: gui-os-apply-and-persistence
+    title: Dirty-State Persistence, OS Screensaver Apply Flow & Status Feedback
+    objective: Wire the anchored management GUI footer to atomic TOML config persistence,
+      dirty-state save/reset guards, and native OS screensaver activation feedback.
+    scope: Dirty-state tracking, Reset/Save & Apply controls, active OS status pill,
+      Open OS Settings shortcut, and inline feedback banners
+    deliverables:
+    - Pure dirty-state comparison against loaded AppConfig keeping Save & Apply disabled
+      until real edits exist and enabling Reset + unsaved dot when dirty
+    - Save & Apply pipeline persisting config.toml atomically and invoking platform
+      activation (Windows .scr registration, macOS .saver/settings handoff, Linux
+      idle setup)
+    - Header Active / Not Set status pill, Open OS Settings utility action, and clear
+      plain-language inline success/error feedback banners
+    requirements:
+    - Project Context Section 4.2
+    - Project Context Section 4.3
+    - Design System Section 5.3
+    - Design System Section 6
+    depends_on:
+    - P3-S2
+    - P3-S3
+    - P4-S1
+    acceptance_criteria:
+    - Unit tests confirm Save & Apply stays disabled when config matches persisted
+      state, enables on edit, and Reset restores original values
+    - Saving updates config.toml atomically and reflects persisted settings on next
+      launch
+    - Platform apply flow surfaces accurate active status and graceful plain-language
+      errors on failure
+    status: IMPLEMENTED
+    started_at: '2026-12-28T05:09:41Z'
+    completed_at: '2026-12-28T05:17:07Z'
+- id: PHASE-5
+  title: CI/CD, Branded Installers, Visual Documentation & Download Website
+  milestone: Automated cross-platform CI/CD, pre-install branded OS installers, complete
+    16-section README with visual previews, and synced GitHub Pages website are shipped
+  status: IMPLEMENTED
+  specs:
+  - id: P5-S1
+    slug: ci-cd-and-cross-platform-installers
+    title: GitHub Actions CI/CD, Branch Protection & Branded OS Installers
+    objective: Establish GitHub Actions CI checks, SemVer tag release automation,
+      and branded cross-platform installers displaying official PlokPlok icons from
+      pre-install through desktop shortcuts.
+    scope: CI workflow, SemVer release workflow, Windows NSIS .exe script, macOS .dmg/.pkg
+      packaging, Linux .AppImage/.deb scripts, signing hooks, and branch protection
+      documentation
+    deliverables:
+    - .github/workflows/ci.yml running cargo fmt --check, cargo clippy -D warnings,
+      cargo test, and cross-platform builds (Windows, Linux, macOS) on PRs to development
+      and main
+    - .github/workflows/release.yml triggered on v* tags producing installers, SHA-256
+      checksums, release notes, and optional secret-gated code-signing/notarization
+      hooks
+    - Windows NSIS installer script embedding plokplok.ico pre-install, branded wizard
+      header/sidebar bitmaps, .scr installation, and branded desktop shortcut
+    - macOS .dmg/.pkg packaging script (.app + .saver + volume icon) and Linux .AppImage
+      + .deb packaging scripts (hicolor icons + .desktop)
+    - Branch protection & human-gated PR review configuration guide in docs/architecture/branch-protection.md
+    requirements:
+    - Project Context Section 4.4
+    - Project Context Section 4.5
+    - Project Context Section 4.6
+    depends_on:
+    - P4-S2
+    acceptance_criteria:
+    - GitHub Actions YAML workflows validate cleanly with valid syntax and cross-platform
+      matrix targets (windows-latest, ubuntu-latest, macos-latest)
+    - Windows NSIS script embeds plokplok.ico as installer icon, sets branded wizard
+      graphics, installs app + .scr, and creates branded shortcut
+    - Release pipeline separates stable SemVer tags from development builds and includes
+      optional signing hooks without blocking unsigned open-source releases
+    status: IMPLEMENTED
+    started_at: '2026-12-28T14:34:44Z'
+    completed_at: '2026-12-28T14:45:48Z'
+  - id: P5-S2
+    slug: visual-mockups-and-readme
+    title: Official Visual Previews, Application Mockups & 16-Section README
+    objective: Generate crisp, official application screenshots/mockups for all 6
+      clock skins and the management UI, and author the comprehensive 16-section README.md.
+    scope: Automated preview renderer/capture tool, docs/media/ visual assets, and
+      complete user + contributor README.md
+    deliverables:
+    - Deterministic preview-export command/tool producing high-resolution PNG showcases
+      under docs/media/ for official logo, main management GUI, skin selector, Classic
+      Dark, Light Edition, Midnight OLED, Warm Paper, Retro Amber, Swiss Analog, and
+      fullscreen preview
+    - Comprehensive README.md containing all 16 required sections (overview, features,
+      app mockups/screenshots, clock variant previews, tech stack & architecture,
+      project structure, installation, usage/configuration, dev setup, building from
+      source, testing, contributing, Git/PR workflow, releases/versioning, OS compatibility,
+      dual license)
+    requirements:
+    - Project Context Section 4.6
+    - Design System Section 2
+    depends_on:
+    - P4-S2
+    acceptance_criteria:
+    - All required visual previews exist in docs/media/ and render without broken
+      relative image links in README.md
+    - README.md explicitly covers every one of the 16 required sections clearly for
+      both non-technical users and Rust contributors
+    - Visual documentation accurately reflects the implemented v1 GUI and all 6 clock
+      skins
+    status: IMPLEMENTED
+    started_at: '2026-12-28T14:46:50Z'
+    completed_at: '2026-12-28T15:02:19Z'
+  - id: P5-S3
+    slug: dedicated-download-website
+    title: Dedicated Static Download Website & GitHub Pages Release Sync
+    objective: Build the responsive, zero-bloat static download website in website/
+      deployed to GitHub Pages so non-technical users can preview skins and download
+      PlokPlok without navigating GitHub.
+    scope: Semantic HTML5/CSS/vanilla JS website, interactive 6-skin live preview,
+      OS auto-detection + GitHub Releases API sync, platform install guides, and GitHub
+      Pages workflow
+    deliverables:
+    - Monorepo website/ directory styled from docs/design/tokens.json with Light/Dark
+      theme parity, responsive mobile/tablet/desktop layout, and official PlokPlok
+      branding/favicons
+    - Interactive live 6-skin clock preview showcase, feature highlights, screenshots/mockups,
+      OS-auto-detected primary download CTA, full Windows/macOS/Linux download matrix,
+      and plain-language install instructions (including unsigned SmartScreen/Gatekeeper
+      notes)
+    - Client-side GitHub Releases API sync paired with baked-in latest stable release
+      fallback version and GitHub Pages deployment workflow (.github/workflows/pages.yml)
+    requirements:
+    - Project Context Section 4.6
+    - Project Context Section 5
+    - Design System Section 5.4
+    - Design System Section 6
+    - Design System Section 7
+    depends_on:
+    - P5-S1
+    - P5-S2
+    acceptance_criteria:
+    - Website renders cleanly across mobile (360px), tablet (768px), and desktop (1280px+)
+      viewports in both Light and Dark themes with zero external JS framework dependencies
+    - Interactive skin showcase previews all 6 skins accurately and download links
+      stay synchronized with GitHub Releases with graceful offline fallback
+    - All navigation, download, documentation, contributing, and GitHub links resolve
+      cleanly and .github/workflows/pages.yml validates cleanly
+    status: IMPLEMENTED
+    started_at: '2026-12-28T15:05:52Z'
+    completed_at: '2026-12-28T15:18:44Z'
+- id: FIXES
+  title: Bug Fixes & Maintenance
+  milestone: Verified bug fixes and regression safeguards.
+  status: IMPLEMENTED
+  specs:
+  - id: FIX-001
+    kind: fix
+    slug: smooth-realistic-clock-animations-and-eliminate-flicker-trails
+    title: Smooth Realistic Clock Animations and Eliminate Flicker/Trails
+    objective: Eliminate Swiss Analog second-hand ghost trails, split-flap midpoint
+      flicker and sub-pixel jitter, per-frame allocation stutters, and GUI preview
+      cadence jitter across all six clock skins
+    depends_on: []
+    status: IMPLEMENTED
+    started_at: '2026-12-28T05:25:04Z'
+    completed_at: '2026-12-28T14:33:49Z'

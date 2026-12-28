@@ -1,0 +1,33 @@
+[package]
+name = "plokplok-screensaver"
+description = "Lightweight cross-platform screensaver runtime and native OS integration for PlokPlok."
+publish = false
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[[bin]]
+name = "plokplok-screensaver"
+path = "src/main.rs"
+
+[dependencies]
+plokplok-core.workspace = true
+plokplok-render.workspace = true
+softbuffer.workspace = true
+winit.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys.workspace = true
+
+[target.'cfg(windows)'.build-dependencies]
+winresource.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,41 @@
+name: Feature Request
+description: Suggest a new clock skin, customization option, or improvement for PlokPlok
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        PlokPlok prioritizes a minimalist, ultra-lightweight, pure-Rust experience across Windows, Linux, and macOS.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Motivation
+      description: What user need or workflow limitation does this feature address?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the desired behavior, UI/UX interaction, or clock style clearly.
+    validations:
+      required: true
+
+  - type: textarea
+    id: lightweight_fit
+    attributes:
+      label: Alignment with Lightweight Pure-Rust Philosophy
+      description: How does this fit PlokPlok's low-CPU, low-memory, zero-WebView design without cluttering the compact UI?
+    validations:
+      required: false
+
+  - type: textarea
+    id: references
+    attributes:
+      label: Mockups or Visual References
+      description: Optional sketches, screenshots, or design inspiration.
+    validations:
+      required: false

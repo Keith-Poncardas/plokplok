@@ -1,0 +1,15 @@
+{
+  "version": "0.1.0",
+  "tag": "v0.1.0",
+  "publishedAt": null,
+  "releaseUrl": "https://github.com/Keith-Poncardas/plokplok/releases",
+  "repo": "Keith-Poncardas/plokplok",
+  "artifacts": {
+    "windowsExe": "PlokPlok-0.1.0-windows-x64-setup.exe",
+    "macosDmg": "PlokPlok-0.1.0-macos-universal.dmg",
+    "macosPkg": "PlokPlok-0.1.0-macos-universal.pkg",
+    "linuxAppImage": "PlokPlok-0.1.0-linux-x86_64.AppImage",
+    "linuxDeb": "plokplok_0.1.0_amd64.deb",
+    "checksums": "SHA256SUMS.txt"
+  }
+}

@@ -1,0 +1,119 @@
+name: Deploy Website to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'website/**'
+      - 'assets/icons/web/**'
+      - 'assets/brand/plokplok.svg'
+      - 'assets/fonts/**'
+      - 'docs/media/**'
+      - 'Cargo.toml'
+      - '.github/workflows/pages.yml'
+  release:
+    types:
+      - published
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build Static Website
+    if: ${{ github.event_name != 'release' || github.event.release.prerelease == false }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Stage static website and refresh latest stable release metadata
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          set -eu
+          rm -rf _site
+          mkdir -p _site
+          cp -R website/. _site/
+
+          # Refresh baked-in release-meta.json with the latest stable GitHub Release when available.
+          # Falls back cleanly to the repository's baked-in version (Cargo.toml) if none is published yet.
+          LATEST_JSON="${RUNNER_TEMP}/latest-release.json"
+          if curl -fsSL \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/releases/latest" \
+            -o "${LATEST_JSON}" 2>/dev/null; then
+            TAG_NAME="$(jq -r '.tag_name // empty' "${LATEST_JSON}")"
+            IS_PRE="$(jq -r '.prerelease // false' "${LATEST_JSON}")"
+            PUBLISHED_AT="$(jq -r '.published_at // empty' "${LATEST_JSON}")"
+            RELEASE_URL="$(jq -r '.html_url // empty' "${LATEST_JSON}")"
+
+            if [ "${IS_PRE}" = "false" ] && printf '%s' "${TAG_NAME}" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
+              VERSION="${TAG_NAME#v}"
+              jq -n \
+                --arg version "${VERSION}" \
+                --arg tag "${TAG_NAME}" \
+                --arg publishedAt "${PUBLISHED_AT}" \
+                --arg releaseUrl "${RELEASE_URL}" \
+                --arg repo "${GITHUB_REPOSITORY}" \
+                '{
+                  version: $version,
+                  tag: $tag,
+                  publishedAt: (if $publishedAt == "" then null else $publishedAt end),
+                  releaseUrl: $releaseUrl,
+                  repo: $repo,
+                  artifacts: {
+                    windowsExe: ("PlokPlok-" + $version + "-windows-x64-setup.exe"),
+                    macosDmg: ("PlokPlok-" + $version + "-macos-universal.dmg"),
+                    macosPkg: ("PlokPlok-" + $version + "-macos-universal.pkg"),
+                    linuxAppImage: ("PlokPlok-" + $version + "-linux-x86_64.AppImage"),
+                    linuxDeb: ("plokplok_" + $version + "_amd64.deb"),
+                    checksums: "SHA256SUMS.txt"
+                  }
+                }' > _site/release-meta.json
+              echo "Stamped _site/release-meta.json with stable release ${TAG_NAME}"
+            else
+              echo "Skipping release-meta.json override (latest tag '${TAG_NAME}' is not a stable SemVer release)."
+            fi
+          else
+            echo "No published stable GitHub Release found yet; retaining baked-in website/release-meta.json fallback."
+          fi
+
+          for required in _site/index.html _site/styles.css _site/app.js _site/release-meta.json _site/.nojekyll; do
+            if [ ! -f "${required}" ]; then
+              echo "::error::Missing required staged file: ${required}"
+              exit 1
+            fi
+          done
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs:
+      - build
+    if: ${{ github.event_name != 'release' || github.event.release.prerelease == false }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

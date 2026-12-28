@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+    <title>PlokPlok @VERSION@</title>
+    <organization>io.github.keithponcardas</organization>
+    <domains enable_localSystem="true"/>
+    <options customize="allow" require-scripts="false" rootVolumeOnly="true" hostArchitectures="arm64,x86_64"/>
+    <welcome file="welcome.html" mime-type="text/html"/>
+    <license file="LICENSE.txt" mime-type="text/plain"/>
+    <conclusion file="conclusion.html" mime-type="text/html"/>
+    <choices-outline>
+        <line choice="choice-app"/>
+        <line choice="choice-saver"/>
+    </choices-outline>
+    <choice id="choice-app" title="PlokPlok Settings App" description="Installs PlokPlok.app into /Applications so you can browse clock styles, preview live, and customize appearance." start_selected="true">
+        <pkg-ref id="io.github.keithponcardas.plokplok.app"/>
+    </choice>
+    <choice id="choice-saver" title="PlokPlok Screen Saver" description="Installs PlokPlok.saver into /Library/Screen Savers so PlokPlok appears directly in macOS System Settings." start_selected="true">
+        <pkg-ref id="io.github.keithponcardas.plokplok.saver"/>
+    </choice>
+    <pkg-ref id="io.github.keithponcardas.plokplok.app" version="@VERSION@">plokplok-app.pkg</pkg-ref>
+    <pkg-ref id="io.github.keithponcardas.plokplok.saver" version="@VERSION@">plokplok-saver.pkg</pkg-ref>
+</installer-gui-script>
