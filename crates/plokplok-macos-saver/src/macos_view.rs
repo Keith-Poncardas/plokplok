@@ -10,7 +10,7 @@ use std::time::Instant;
 
 use objc2::rc::{Allocated, Retained};
 use objc2::runtime::Bool;
-use objc2::{DefinedClass, MainThreadOnly, define_class, extern_class, msg_send};
+use objc2::{AnyThread, DefinedClass, MainThreadOnly, define_class, extern_class, msg_send};
 use objc2_app_kit::{NSBitmapImageRep, NSCalibratedRGBColorSpace, NSResponder, NSView, NSWindow};
 use objc2_foundation::{NSObject, NSRect};
 use plokplok_core::ClockDateTime;
