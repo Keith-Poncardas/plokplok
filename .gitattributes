@@ -1,7 +1,15 @@
 # Auto detect text files and perform LF normalization
 * text=auto
 
-# Enforce LF for POSIX shell scripts, GitHub Actions YAML, and Freedesktop/macOS metadata
+# Enforce LF for Rust sources, docs, web assets, POSIX scripts, CI workflows, and OS metadata
+*.rs text eol=lf
+*.toml text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.svg text eol=lf
 *.sh text eol=lf
 *.yml text eol=lf
 *.yaml text eol=lf
