@@ -74,10 +74,25 @@ MOUNT_DIR=""
 cleanup() {
     if [ -n "${MOUNT_DIR}" ] && [ -d "${MOUNT_DIR}" ]; then
         hdiutil detach "${MOUNT_DIR}" -force >/dev/null 2>&1 || true
+        rmdir "${MOUNT_DIR}" 2>/dev/null || true
     fi
     rm -rf "${STAGE_DIR}" "${RW_DMG}"
 }
 trap cleanup EXIT
+
+retry_hdiutil() {
+    attempt=1
+    while [ "${attempt}" -le 5 ]; do
+        if "$@"; then
+            return 0
+        fi
+        rc=$?
+        echo "hdiutil attempt ${attempt}/5 failed (exit ${rc}); retrying in 2s..." >&2
+        sleep 2
+        attempt=$((attempt + 1))
+    done
+    return "${rc}"
+}
 
 rm -rf "${STAGE_DIR}" "${RW_DMG}" "${FINAL_DMG}"
 mkdir -p "${STAGE_DIR}"
@@ -87,15 +102,18 @@ cp -R "${SAVER_PATH}" "${STAGE_DIR}/PlokPlok.saver"
 ln -s /Applications "${STAGE_DIR}/Applications"
 cp "${REPO_ROOT}/assets/icons/macos/PlokPlok.icns" "${STAGE_DIR}/.VolumeIcon.icns"
 
-hdiutil create \
+retry_hdiutil hdiutil create \
     -volname "PlokPlok" \
     -srcfolder "${STAGE_DIR}" \
+    -fs HFS+ \
     -ov \
     -format UDRW \
     "${RW_DMG}"
 
-MOUNT_DIR="$(mktemp -d "${OUT_DIR}/mnt.XXXXXX")"
-hdiutil attach "${RW_DMG}" -mountpoint "${MOUNT_DIR}" -nobrowse -quiet
+MOUNT_DIR="$(mktemp -d "${TMPDIR:-/tmp}/plokplok-dmg-mnt.XXXXXX")"
+retry_hdiutil hdiutil attach "${RW_DMG}" -mountpoint "${MOUNT_DIR}" -nobrowse -noautoopen
+
+mdutil -i off "${MOUNT_DIR}" >/dev/null 2>&1 || true
 
 if command -v SetFile >/dev/null 2>&1; then
     SetFile -a C "${MOUNT_DIR}"
@@ -106,11 +124,15 @@ elif [ -x "/usr/bin/SetFile" ]; then
 fi
 
 sync
-hdiutil detach "${MOUNT_DIR}" -quiet
+sleep 1
+if ! retry_hdiutil hdiutil detach "${MOUNT_DIR}"; then
+    echo "Graceful detach remained busy; forcing hdiutil detach..." >&2
+    hdiutil detach "${MOUNT_DIR}" -force
+fi
 rmdir "${MOUNT_DIR}" 2>/dev/null || true
 MOUNT_DIR=""
 
-hdiutil convert "${RW_DMG}" -format UDZO -imagekey zlib-level=9 -o "${FINAL_DMG}"
+retry_hdiutil hdiutil convert "${RW_DMG}" -format UDZO -imagekey zlib-level=9 -o "${FINAL_DMG}"
 
 if [ -n "${APPLE_SIGNING_IDENTITY:-}" ]; then
     echo "Codesigning ${FINAL_DMG}..."
