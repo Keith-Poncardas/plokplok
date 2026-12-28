@@ -1,0 +1,8 @@
+# Implementation Tasks: P4-S2 — Dirty-State Persistence, OS Screensaver Apply Flow & Status Feedback
+
+- [x] Task 1: Create `crates/plokplok-gui/src/os_bridge.rs` with `SystemBridge`, `OsApplyOutcome`, `SaveAndApplyOutcome`, `OpenOsSettingsOutcome`, `execute_save_and_apply`, plain-language error formatting, cross-platform classifiers, `NativeSystemBridge` (Windows/macOS/Linux), and unit tests
+- [x] Task 2: Extend `crates/plokplok-gui/src/state.rs` with `NoticeKind::Success`, `is_saving`, `can_save()` / `can_reset()`, `from_load_outcome` / `load_with_bridge`, save/settings/status messages & effects, `copy::{SAVING, DISMISS}`, and state reducer unit tests
+- [x] Task 3: Update `crates/plokplok-gui/src/theme.rs` to style `NoticeKind::Success` with `palette.status_success` and add the compact dismissible inline banner styling for Dark and Light themes
+- [x] Task 4: Wire `crates/plokplok-gui/src/app.rs` and `crates/plokplok-gui/src/lib.rs` to `NativeSystemBridge` (startup load + status query, non-blocking worker tasks for `Save & Apply` / `Open OS Settings` / focus-triggered status refresh, `"Saving..."` CTA state, and dismissible inline banner above the footer hairline)
+- [x] Task 5: Expand `crates/plokplok-gui/tests/gui_contract.rs` with headless integration tests for atomic temp-dir `config.toml` persistence + simulated relaunch, Stage 1 failure preservation, cross-platform OS apply/status/settings paths, `NoticeKind::Success` theme colors, and zero-jargon copy auditing
+- [x] Task 6: Run `atool verify P4-S2 --json` and confirm zero warnings, zero unsafe code in `plokplok-gui`, and zero `wgpu` dependency

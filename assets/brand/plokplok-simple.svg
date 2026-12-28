@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="PlokPlok Icon">
+  <rect x="2.56" y="2.56" width="58.88" height="58.88" rx="12.95" fill="#141416"/>
+  <path d="M15.51 2.56h32.98c7.15 0 12.95 5.8 12.95 12.95V32H2.56V15.51c0-7.15 5.8-12.95 12.95-12.95z" fill="#18181B"/>
+  <rect x="2.56" y="28.96" width="58.88" height="6.08" fill="#050506"/>
+  <g stroke="#F4F4F5" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="32" y1="32" x2="20.33" y2="24.71" stroke-width="7.36"/>
+    <line x1="32" y1="32" x2="48.01" y2="21.99" stroke-width="6.4"/>
+  </g>
+  <circle cx="32" cy="32" r="6.27" fill="#F59E0B"/>
+</svg>

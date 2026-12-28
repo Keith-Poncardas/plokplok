@@ -1,0 +1,8 @@
+# Implementation Tasks: P5-S2 — Official Visual Previews, Application Mockups & 16-Section README
+
+- [x] Task 1: Implement deterministic pure-Rust showcase module (`crates/plokplok-render/src/showcase.rs`) and expose `pub mod showcase;` in `crates/plokplok-render/src/lib.rs` to render all 11 official PNG assets (`brand-banner`, `gui-main`, `gui-skin-selector`, `fullscreen-preview`, `skins-gallery`, and all 6 `skin-*.png`) directly from `ClockRenderer`, `render_skin_swatch`, `brand::render_app_icon`, and `Horological Minimalism` tokens.
+- [x] Task 2: Add the CLI generator example (`crates/plokplok-render/examples/generate_media_previews.rs`) and run `cargo run -p plokplok-render --example generate_media_previews` to generate all 11 PNG files under `docs/media/`.
+- [x] Task 3: Visually inspect the generated PNG showcases (`brand-banner.png`, `gui-main.png`, `gui-skin-selector.png`, `fullscreen-preview.png`, `skins-gallery.png`, and individual skins) to verify typography, contrast, layout proportions, and zero clipping/overlap; refine rendering if needed.
+- [x] Task 4: Author the comprehensive 16-section root `README.md` embedding all official `docs/media/` showcases and covering all 16 required sections accurately for both non-technical users and Rust contributors.
+- [x] Task 5: Add automated verification tests in `crates/plokplok-render/tests/media_previews.rs` validating all 11 PNG files (headers, exact dimensions, OLED pure-black background, deterministic regeneration parity), all 16 required `README.md` sections, and zero broken relative image/file links.
+- [x] Task 6: Run `atool verify P5-S2 --json` and confirm zero new dependencies, zero warnings, and 100% passing checks.

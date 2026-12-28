@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="176" viewBox="0 0 900 176" role="img" aria-label="Buy Keith a coffee on Ko-fi to support PlokPlok">
+  <defs>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141418"/>
+      <stop offset="100%" stop-color="#0C0C0F"/>
+    </linearGradient>
+    <radialGradient id="amberGlow" cx="14%" cy="50%" r="36%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#F59E0B" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ctaBg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+    <linearGradient id="cupFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#27272E"/>
+      <stop offset="100%" stop-color="#18181D"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="2" y="2" width="896" height="172" rx="18" fill="url(#cardBg)" stroke="#27272E" stroke-width="1.5"/>
+  <rect x="2" y="2" width="896" height="172" rx="18" fill="url(#amberGlow)"/>
+
+  <!-- Left Coffee Tile Badge (matching PlokPlok split-flap tile geometry) -->
+  <g transform="translate(36, 30)">
+    <rect x="0" y="0" width="116" height="116" rx="22" fill="#18181D" stroke="#32323A" stroke-width="1.5"/>
+    <!-- Subtle split-flap center hairline -->
+    <line x1="8" y1="58" x2="108" y2="58" stroke="#09090B" stroke-width="2" opacity="0.65"/>
+
+    <!-- Steam curls -->
+    <path d="M44 37 C44 31, 49 30, 49 24" fill="none" stroke="#F59E0B" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M57 35 C57 28, 62 27, 62 20" fill="none" stroke="#FBBF24" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M70 37 C70 31, 75 30, 75 24" fill="none" stroke="#F59E0B" stroke-width="2.6" stroke-linecap="round" opacity="0.85"/>
+
+    <!-- Coffee cup body -->
+    <path d="M31 48 H79 V74 C79 86, 69 94, 55 94 C41 94, 31 86, 31 74 Z" fill="url(#cupFill)" stroke="#E4E4E7" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Cup handle -->
+    <path d="M79 54 H86 C93 54, 97 59, 97 65 C97 71, 93 76, 86 76 H79" fill="none" stroke="#E4E4E7" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Warm amber coffee heart inside cup -->
+    <path d="M55 79 C55 79, 44.5 72.5, 44.5 66.2 C44.5 62.6, 47.4 60, 50.6 60 C52.7 60, 54.3 61.1, 55 62.6 C55.7 61.1, 57.3 60, 59.4 60 C62.6 60, 65.5 62.6, 65.5 66.2 C65.5 72.5, 55 79, 55 79 Z" fill="#F59E0B"/>
+    <!-- Saucer -->
+    <line x1="28" y1="101" x2="84" y2="101" stroke="#A1A1AA" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Center Copy -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif">
+    <text x="178" y="64" fill="#F59E0B" font-size="12" font-weight="700" letter-spacing="1.6">SUPPORT OPEN-SOURCE DEVELOPMENT</text>
+    <text x="178" y="96" fill="#F4F4F5" font-size="26" font-weight="700" letter-spacing="-0.4">Enjoying PlokPlok? Buy me a coffee</text>
+    <text x="178" y="124" fill="#A1A1AA" font-size="14.5" font-weight="400">Your support helps keep PlokPlok lightweight, ad-free, and maintained</text>
+    <text x="178" y="144" fill="#71717A" font-size="13" font-weight="500">ko-fi.com/dev_keith_io</text>
+  </g>
+
+  <!-- Right CTA Pill -->
+  <g transform="translate(672, 62)">
+    <rect x="0" y="0" width="194" height="52" rx="12" fill="url(#ctaBg)"/>
+    <text x="97" y="31" text-anchor="middle" fill="#09090B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700">Support on Ko-fi &#x2192;</text>
+  </g>
+</svg>

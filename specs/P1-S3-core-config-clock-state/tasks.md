@@ -1,0 +1,9 @@
+# Implementation Tasks: P1-S3 — Core Configuration (`config.toml`), Clock State & `ClockSkin` Contract
+
+- [x] Task 1: Add lean workspace dependencies (`serde`, `toml`, `directories`, `chrono` with minimal features) to root `Cargo.toml` and inherit them in `crates/plokplok-core/Cargo.toml`.
+- [x] Task 2: Implement `crates/plokplok-core/src/skin.rs` with `RgbColor` (including `#000000`-preserving uniform `dimmed`), `SkinId`, `SkinKind`, `SkinPalette`, `SkinMetadata`, canonical 6-skin catalog (`ALL_SKINS`) mapped 1:1 to `docs/design/tokens.json`, `ClockSkin` trait, and unit tests.
+- [x] Task 3: Implement `crates/plokplok-core/src/config.rs` with `AppConfig`, config enums (`TimeFormat`, `TransitionMode`, `MonitorMode`), bounds clamping (`50..=125`, `20..=100`), resilient TOML `serialize_config` / `deserialize_config`, and unit tests.
+- [x] Task 4: Implement `crates/plokplok-core/src/persistence.rs` with OS-standard config path helpers (`default_config_dir`, `default_config_path`), non-panicking `load_config` / `load_config_from_path`, atomic `save_config` / `save_config_to_path`, `reset_config` / `reset_config_at_path`, and unit tests.
+- [x] Task 5: Implement `crates/plokplok-core/src/clock.rs` with pure `ClockDateTime` + thin `now_local()`, `ClockSnapshot` (`12h`/`24h`, `AM`/`PM`, date, analog angles), `ClockTransition` (`280ms`/`140ms` cubic-bezier split-flap, `180ms` crossfade, `0ms` instant), bounded once-per-minute OLED pixel-shift generator, and deterministic unit tests.
+- [x] Task 6: Wire all modules and public re-exports in `crates/plokplok-core/src/lib.rs` and add `crates/plokplok-core/tests/tokens_parity.rs` verifying 1:1 `docs/design/tokens.json` parity and end-to-end atomic file persistence.
+- [x] Task 7: Run `cargo fmt --all`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace`, and `atool verify P1-S3 --json` to confirm zero warnings and all acceptance criteria pass.

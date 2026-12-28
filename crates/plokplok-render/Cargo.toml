@@ -1,0 +1,22 @@
+[package]
+name = "plokplok-render"
+description = "CPU-first 2D clock rendering engine and curated built-in skins for PlokPlok."
+publish = false
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+plokplok-core.workspace = true
+tiny-skia.workspace = true
+ttf-parser.workspace = true
+
+[lints]
+workspace = true
