@@ -66,7 +66,7 @@ fn ci_workflow_enforces_checks_matrix_permissions_and_no_auto_merge() {
         "name: Packaging Smoke Check (${{ matrix.os }})",
         "- windows-latest",
         "- ubuntu-latest",
-        "- macos-latest",
+        "- macos-15-intel",
         "cargo fmt --all -- --check",
         "cargo clippy --workspace --all-targets -- -D warnings",
         "cargo check --workspace --all-targets",
@@ -161,10 +161,10 @@ fn branch_protection_doc_matches_all_required_ci_status_checks() {
         "Lint & Format",
         "Test & Build (windows-latest)",
         "Test & Build (ubuntu-latest)",
-        "Test & Build (macos-latest)",
+        "Test & Build (macos-15-intel)",
         "Packaging Smoke Check (windows-latest)",
         "Packaging Smoke Check (ubuntu-latest)",
-        "Packaging Smoke Check (macos-latest)",
+        "Packaging Smoke Check (macos-15-intel)",
     ] {
         assert!(
             doc.contains(check_name),
