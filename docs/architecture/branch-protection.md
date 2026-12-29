@@ -43,10 +43,10 @@ Configure the following rules in GitHub under **Settings -> Rules -> Rulesets** 
     - `Lint & Format`
     - `Test & Build (windows-latest)`
     - `Test & Build (ubuntu-latest)`
-    - `Test & Build (macos-latest)`
+    - `Test & Build (macos-15-intel)`
     - `Packaging Smoke Check (windows-latest)`
     - `Packaging Smoke Check (ubuntu-latest)`
-    - `Packaging Smoke Check (macos-latest)`
+    - `Packaging Smoke Check (macos-15-intel)`
 - **Block force pushes:** Enabled
 - **Restrict deletions:** Enabled
 - **Restrict direct pushes (including administrators):** Enabled (use a short-lived break-glass override only for documented emergencies).
@@ -62,10 +62,10 @@ Configure the following rules in GitHub under **Settings -> Rules -> Rulesets** 
     - `Lint & Format`
     - `Test & Build (windows-latest)`
     - `Test & Build (ubuntu-latest)`
-    - `Test & Build (macos-latest)`
+    - `Test & Build (macos-15-intel)`
     - `Packaging Smoke Check (windows-latest)`
     - `Packaging Smoke Check (ubuntu-latest)`
-    - `Packaging Smoke Check (macos-latest)`
+    - `Packaging Smoke Check (macos-15-intel)`
 - **Block force pushes:** Enabled
 - **Restrict deletions:** Enabled
 
